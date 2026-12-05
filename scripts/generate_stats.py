@@ -46,10 +46,10 @@ query($login: String!) {
     login
     name
     followers { totalCount }
-    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
       totalCount
       nodes {
-        name
+        isPrivate
         stargazerCount
         forkCount
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
@@ -63,10 +63,17 @@ query($login: String!) {
         }
       }
     }
+    allRepos: repositories(ownerAffiliations: OWNER) {
+      totalCount
+    }
     allPublicRepos: repositories(ownerAffiliations: OWNER, privacy: PUBLIC) {
       totalCount
     }
+    allPrivateRepos: repositories(ownerAffiliations: OWNER, privacy: PRIVATE) {
+      totalCount
+    }
     contributionsCollection {
+      restrictedContributionsCount
       totalCommitContributions
       totalPullRequestContributions
       totalIssueContributions
@@ -132,7 +139,9 @@ def fetch_via_graphql(username: str, token: str) -> dict:
     total_stars = sum(r["stargazerCount"] for r in repos)
     total_forks = sum(r["forkCount"] for r in repos)
     original_repos = user["repositories"]["totalCount"]
+    total_repos = user["allRepos"]["totalCount"]
     all_public_repos = user["allPublicRepos"]["totalCount"]
+    all_private_repos = user["allPrivateRepos"]["totalCount"]
 
     lang_sizes: dict[str, int] = {}
     lang_colors: dict[str, str] = {}
@@ -144,7 +153,9 @@ def fetch_via_graphql(username: str, token: str) -> dict:
             if edge["node"].get("color"):
                 lang_colors[name] = edge["node"]["color"]
 
-    cal = user["contributionsCollection"]["contributionCalendar"]
+    contrib = user["contributionsCollection"]
+    restricted_contribs = int(contrib.get("restrictedContributionsCount") or 0)
+    cal = contrib["contributionCalendar"]
     weeks = cal["weeks"]
     flat_days = [d for w in weeks for d in w["contributionDays"]]
     active_days, longest_streak = compute_streaks(flat_days)
@@ -166,12 +177,15 @@ def fetch_via_graphql(username: str, token: str) -> dict:
     return {
         "source": "graphql",
         "username": user["login"],
+        "total_repos": total_repos,
         "public_repos": all_public_repos,
+        "private_repos": all_private_repos,
         "original_repos": original_repos,
         "total_stars": total_stars,
         "total_forks": total_forks,
         "followers": user["followers"]["totalCount"],
         "total_contributions": cal["totalContributions"],
+        "restricted_contributions": restricted_contribs,
         "active_days": active_days,
         "longest_streak": longest_streak,
         "lang_sizes": lang_sizes,
@@ -224,12 +238,15 @@ def fetch_via_rest(username: str) -> dict:
     return {
         "source": "rest",
         "username": user.get("login", username),
+        "total_repos": int(user.get("public_repos", len(repos))),
         "public_repos": int(user.get("public_repos", len(repos))),
+        "private_repos": 0,
         "original_repos": len(non_fork),
         "total_stars": total_stars,
         "total_forks": total_forks,
         "followers": int(user.get("followers", 0)),
         "total_contributions": None,
+        "restricted_contributions": 0,
         "active_days": None,
         "longest_streak": None,
         "lang_sizes": lang_sizes,
@@ -294,11 +311,32 @@ def render_stats_svg(stats: dict, theme: str, updated_str: str) -> str:
 
     langs = top_languages(stats["lang_sizes"], stats["lang_colors"], limit=5)
 
-    # 4 KPI cards (switches cleanly between GraphQL live calendar and REST fallback)
+    # 4 KPI cards (switches cleanly between Public+Private GraphQL, Public GraphQL, and REST fallback)
+    has_private = int(stats.get("private_repos", 0)) > 0
+    restricted = int(stats.get("restricted_contributions", 0))
+
     if stats["total_contributions"] is not None:
+        if has_private or restricted > 0:
+            contrib_sub = f"Incl. {restricted:,} private" if restricted > 0 else "Public & private activity"
+        else:
+            contrib_sub = "Yearly GitHub activity"
+
+        if has_private:
+            repo_card = (
+                "REPOSITORIES",
+                format_num(stats.get("total_repos", stats["public_repos"])),
+                f"{stats['public_repos']} public · {stats['private_repos']} private",
+            )
+        else:
+            repo_card = (
+                "PUBLIC REPOS",
+                format_num(stats["public_repos"]),
+                f"{stats['original_repos']} original projects",
+            )
+
         kpis = [
-            ("CONTRIBUTIONS (1Y)", format_num(stats["total_contributions"]), "Yearly GitHub activity"),
-            ("PUBLIC REPOS", format_num(stats["public_repos"]), f"{stats['original_repos']} original projects"),
+            ("CONTRIBUTIONS (1Y)", format_num(stats["total_contributions"]), contrib_sub),
+            repo_card,
             ("TOTAL STARS", format_num(stats["total_stars"]), f"{stats['total_forks']} forks · {stats['followers']} followers"),
             ("LONGEST STREAK", f"{stats['longest_streak']}d", f"{stats['active_days']} active days"),
         ]
@@ -310,6 +348,8 @@ def render_stats_svg(stats: dict, theme: str, updated_str: str) -> str:
             ("PRIMARY STACK", escape(primary_label), f"{langs[0]['pct']:.1f}% code share"),
             ("CREDENTIALS", "29+", "AWS · IBM · Google · Dicoding"),
         ]
+
+    lang_heading = "LANGUAGE DISTRIBUTION (PUBLIC &amp; PRIVATE)" if has_private else "LANGUAGE DISTRIBUTION (OWNED REPOS)"
 
     # Render 2x2 KPI tiles on left (x=24..432, height 86 each)
     kpi_svg = []
@@ -405,7 +445,7 @@ def render_stats_svg(stats: dict, theme: str, updated_str: str) -> str:
       <rect x="0" y="0" width="458" height="184" rx="10" fill="{surface}" stroke="{border}" stroke-width="1"/>
 
       <!-- Languages Distribution -->
-      <text x="18" y="22" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="{text_muted}">LANGUAGE DISTRIBUTION (OWNED REPOS)</text>
+      <text x="18" y="22" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="{text_muted}">{lang_heading}</text>
       <g transform="translate(18, 30)" clip-path="url(#langBarClip)">
         <rect x="0" y="0" width="422" height="10" fill="{surface_soft}"/>
 {bar_block}
@@ -462,12 +502,15 @@ def main() -> None:
             stats = {
                 "source": "fallback",
                 "username": USERNAME,
+                "total_repos": 8,
                 "public_repos": 8,
+                "private_repos": 0,
                 "original_repos": 7,
                 "total_stars": 5,
                 "total_forks": 0,
                 "followers": 0,
                 "total_contributions": None,
+                "restricted_contributions": 0,
                 "active_days": None,
                 "longest_streak": None,
                 "lang_sizes": {},

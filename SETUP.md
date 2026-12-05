@@ -19,16 +19,38 @@ git push -u origin main
 
 ---
 
-## 2. Mengaktifkan Auto-Update Kartu Statistik SVG (GitHub Actions)
+## 2. Mengaktifkan Auto-Update Kartu Statistik SVG (Public + Private)
 
 Workflow `.github/workflows/update-github-stats.yml` sudah dikonfigurasi berjalan otomatis setiap hari pukul **07:30 WIB (`00:30 UTC`)** serta bisa dipicu manual kapan saja.
 
+### A. Izin Dasar Workflow
 1. Buka repo `MrLouisEmmanuel/MrLouisEmmanuel` di GitHub.
 2. Masuk ke **Settings → Actions → General → Workflow permissions**, pilih **Read and write permissions**, lalu klik **Save**.
-3. Buka tab **Actions → Update GitHub Profile Stats SVG → Run workflow** untuk sinkronisasi GraphQL pertama kali (mengisi total kontribusi 1 tahun, streak, dan matriks aktivitas 52 minggu penuh).
 
-> **Opsional (untuk memasukkan aktivitas repo Private ke grafik kontribusi):**  
-> Buat Personal Access Token (Classic) dengan scope `read:user` & `repo`, lalu simpan di **Settings → Secrets and variables → Actions** dengan nama `PROFILE_TOKEN`. Tanpa token ini pun workflow tetap berjalan lancar menggunakan `GITHUB_TOKEN` bawaan.
+### B. Menampilkan Aktivitas **Public + Private** (Direkomendasikan)
+Agar kartu **GitHub Activity & Telemetry** menghitung kontribusi, jumlah repo (`public · private`), distribusi bahasa, dan matriks 52 minggu dari **kedua repo Public maupun Private** (tanpa membocorkan nama/kode repo private):
+
+1. **Aktifkan Private Contributions di Profil GitHub:**
+   - Buka **GitHub Settings → Public profile** (`https://github.com/settings/profile`).
+   - Gulir ke bagian **Contributions & Activity**, centang **Include private contributions on my profile**, lalu klik **Update preferences**.
+2. **Buat Personal Access Token (Classic):**
+   - Buka **GitHub Settings → Developer settings → Personal access tokens → Tokens (classic)** (`https://github.com/settings/tokens`).
+   - Klik **Generate new token → Generate new token (classic)**.
+   - Isi **Note**: `GitHub Profile Telemetry` dan pilih masa berlaku (misal `No expiration` atau `1 year`).
+   - Centang **2 scope** berikut:
+     - `repo` *(diperlukan untuk membaca statistik & bahasa repo private)*
+     - `read:user` *(diperlukan untuk membaca profil & kalender kontribusi)*
+   - Klik **Generate token** lalu salin token `ghp_...` yang muncul.
+3. **Simpan Token sebagai Repository Secret:**
+   - Buka repo `MrLouisEmmanuel/MrLouisEmmanuel` → **Settings → Secrets and variables → Actions**.
+   - Klik **New repository secret**.
+   - Isi **Name** persis: `PROFILE_TOKEN`
+   - Tempel token `ghp_...` di kolom **Secret**, lalu klik **Add secret**.
+4. **Jalankan Sinkronisasi Pertama Kali:**
+   - Buka tab **Actions → Update GitHub Profile Stats SVG → Run workflow → Run workflow**.
+   - Tunggu ~15 detik hingga selesai hijau — `assets/stats-dark.svg` & `assets/stats-light.svg` otomatis ter-commit dengan data penuh **Public + Private**!
+
+> **Keamanan & Privasi:** Script `scripts/generate_stats.py` hanya mengambil **angka agregat** (jumlah kontribusi, jumlah repo, persentase bahasa, dan intensitas harian) — **tidak pernah** menampilkan nama, deskripsi, atau isi repo private Anda di dalam SVG.
 
 ---
 
