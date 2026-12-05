@@ -15,17 +15,12 @@
 </p>
 
 <p align="left">
-  <a href="https://YOUR-PORTFOLIO-DOMAIN.com" target="_blank"><img src="https://img.shields.io/badge/Portfolio_Website-ff9a52?style=for-the-badge&logo=vercel&logoColor=111113" alt="Portfolio Website" /></a>&nbsp;
-  <a href="https://www.linkedin.com/in/louisemmanuel7879/" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-1b1b1f?style=for-the-badge&logo=linkedin&logoColor=ff9a52" alt="LinkedIn" /></a>&nbsp;
-  <a href="https://www.credly.com/users/louis-hutapea/badges/credly" target="_blank"><img src="https://img.shields.io/badge/Credly_Badges_(29+)-1b1b1f?style=for-the-badge&logo=credly&logoColor=ff9a52" alt="Credly Badges" /></a>&nbsp;
-  <a href="https://www.instagram.com/loemanohan/" target="_blank"><img src="https://img.shields.io/badge/Instagram-1b1b1f?style=for-the-badge&logo=instagram&logoColor=ff9a52" alt="Instagram" /></a>
+  <a href="https://YOUR-PORTFOLIO-DOMAIN.com" target="_blank"><img src="./assets/badges/portfolio.svg" height="32" alt="Portfolio Website" /></a>&nbsp;
+  <a href="https://www.linkedin.com/in/louisemmanuel7879/" target="_blank"><img src="./assets/badges/linkedin.svg" height="32" alt="LinkedIn" /></a>&nbsp;
+  <a href="https://www.instagram.com/loemanohan/" target="_blank"><img src="./assets/badges/instagram.svg" height="32" alt="Instagram" /></a>&nbsp;
+  <a href="https://www.credly.com/users/louis-hutapea/badges/credly" target="_blank"><img src="./assets/badges/credly.svg" height="32" alt="Credly Badges (29+)" /></a>&nbsp;
+  <a href="https://www.dicoding.com/users/loemanohan/academies" target="_blank"><img src="./assets/badges/dicoding.svg" height="32" alt="Dicoding Profile" /></a>
 </p>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
-  <img src="./assets/divider-dark.svg" width="100%" alt="" />
-</picture>
 
 ### Technology Stack
 
@@ -82,12 +77,6 @@
   <img src="./assets/stack/docker.svg" width="38" height="38" alt="Docker" title="Docker" />
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
-  <img src="./assets/divider-dark.svg" width="100%" alt="" />
-</picture>
-
 ### Selected Engineering Case Studies
 
 | Project | Domain &amp; Stack | Measurable Outcome | Links |
@@ -99,12 +88,6 @@
 | **E-Arsip SAMSAT Banda Aceh** | `Full-Stack` · PHP, MySQL, PDO, JavaScript | Led **4-intern team** · 3-role vehicle tax e-archiving portal &amp; audit logs | [Repository](https://github.com/MrLouisEmmanuel/E-Arsip-Samsat-Banda-Aceh) · [Case Study](https://YOUR-PORTFOLIO-DOMAIN.com/projects/e-arsip-samsat-banda-aceh) |
 | **LaNinas Coffee &amp; Kitchen** | `Full-Stack` · PHP, MySQL, Tailwind CSS | End-to-end café ordering, cashier POS workflow &amp; revenue reporting | [Live Site](https://laninas.site.je/) · [Case Study](https://YOUR-PORTFOLIO-DOMAIN.com/projects/laninas-coffee-kitchen) |
 | **MLflow &amp; CI/CD Model Pipeline** | `MLOps` · Python, MLflow, GitHub Actions | Automated experiment tracking, model versioning &amp; reproducible CI runs | [Experiments](https://github.com/MrLouisEmmanuel/Eksperimen_SML_Louis-Hutapea) · [Workflow CI](https://github.com/MrLouisEmmanuel/Workflow-CI) |
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
-  <img src="./assets/divider-dark.svg" width="100%" alt="" />
-</picture>
 
 ### Experience &amp; Verified Credentials
 
@@ -123,16 +106,10 @@
       • <strong>IBM Generative AI Engineering Professional</strong> — Coursera<br />
       • <strong>Google AI Professional &amp; Google Cybersecurity</strong> — Coursera<br />
       • <strong>DeepLearning.AI</strong> Neural Networks &amp; ML Specialization<br />
-      • <strong>19+ Dicoding Engineering &amp; MLOps Credentials</strong> · <a href="https://www.credly.com/users/louis-hutapea/badges/credly">View Credly ↗</a>
+      • <strong>19+ Dicoding Engineering &amp; MLOps Credentials</strong>
     </td>
   </tr>
 </table>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
-  <img src="./assets/divider-dark.svg" width="100%" alt="" />
-</picture>
 
 ### GitHub Activity &amp; Telemetry
 
