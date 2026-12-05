@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="182" height="32" viewBox="0 0 182 32" role="img" aria-label="PORTFOLIO WEBSITE">
+  <title>PORTFOLIO WEBSITE</title>
+  <defs></defs>
+  <rect x="0.5" y="0.5" width="181" height="31" rx="6" fill="#ff9a52" stroke="rgba(17,17,19,0.16)" stroke-width="1"/>
+  <svg x="11" y="8" width="16" height="16" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet">
+    <circle cx="12" cy="12" r="9.5" fill="none" stroke="#111113" stroke-width="2"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5" fill="none" stroke="#111113" stroke-width="1.8"/><line x1="2.8" y1="9" x2="21.2" y2="9" stroke="#111113" stroke-width="1.7"/><line x1="2.8" y1="15" x2="21.2" y2="15" stroke="#111113" stroke-width="1.7"/>
+  </svg>
+  <text x="34" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" letter-spacing="0.85" fill="#111113">PORTFOLIO WEBSITE</text>
+</svg>
