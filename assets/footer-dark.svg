@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="92" viewBox="0 0 920 92" role="img" aria-label="Great things start with a conversation — Louis Emmanuel Ojahan Hutapea">
+  <defs>
+    <clipPath id="ftClip">
+      <rect x="1" y="1" width="918" height="90" rx="12"/>
+    </clipPath>
+    <pattern id="ftGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#78543c" stroke-opacity="0.10" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+  <g clip-path="url(#ftClip)">
+    <rect x="0" y="0" width="920" height="92" fill="#111113"/>
+    <rect x="0" y="0" width="920" height="92" fill="url(#ftGrid)"/>
+    <text x="460" y="42" text-anchor="middle" class="sans" font-size="16" font-weight="600" fill="#ffffff">
+      Great things start <tspan fill="#ff9a52">with a conversation.</tspan>
+    </text>
+    <text x="460" y="66" text-anchor="middle" class="mono" font-size="11" fill="#c3bfbb">
+      Louis Emmanuel Ojahan Hutapea · Built with care &amp; curiosity.
+    </text>
+  </g>
+  <rect x="1" y="1" width="918" height="90" rx="12" fill="none" stroke="#363332" stroke-width="1.2"/>
+</svg>
