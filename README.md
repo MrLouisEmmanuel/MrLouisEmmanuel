@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-      <img src="./assets/hero-dark.svg" width="100%" alt="Hi, I’m Louis Emmanuel Ojahan Hutapea — Software Engineer · AI/ML, Computer Vision & Full-Stack Development" />
+      <img src="./assets/hero-dark.svg" width="100%" alt="Hi, I’m Louis Emmanuel Ojahan Hutapea — Software Engineer · AI/ML, Computer Vision & Full-Stack" />
     </picture>
   </a>
 </div>
