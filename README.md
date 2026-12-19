@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://YOUR-PORTFOLIO-DOMAIN.com" target="_blank">
+  <a href="https://louis-hutapea-portfolio.netlify.app" target="_blank">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
@@ -15,7 +15,7 @@
 </p>
 
 <p align="left">
-  <a href="https://YOUR-PORTFOLIO-DOMAIN.com" target="_blank"><img src="./assets/badges/portfolio.svg" height="32" alt="Portfolio Website" /></a>&nbsp;
+  <a href="https://louis-hutapea-portfolio.netlify.app" target="_blank"><img src="./assets/badges/portfolio.svg" height="32" alt="Portfolio Website" /></a>&nbsp;
   <a href="https://www.linkedin.com/in/louisemmanuel7879/" target="_blank"><img src="./assets/badges/linkedin.svg" height="32" alt="LinkedIn" /></a>&nbsp;
   <a href="https://www.instagram.com/loemanohan/" target="_blank"><img src="./assets/badges/instagram.svg" height="32" alt="Instagram" /></a>&nbsp;
   <a href="https://www.credly.com/users/louis-hutapea/badges/credly" target="_blank"><img src="./assets/badges/credly.svg" height="32" alt="Credly Badges (29+)" /></a>&nbsp;
@@ -81,12 +81,12 @@
 
 | Project | Domain &amp; Stack | Measurable Outcome | Links |
 | :--- | :--- | :--- | :--- |
-| **UNetSeg — Banana Leaf Disease Segmentation** | `Computer Vision` · U-Net, TensorFlow, React, Vite | **0.9405 Dice** · **0.8782 mIoU** · **98.25% pixel acc** (473 Aceh Besar field photos) | [Live Demo](https://unet-segmentation-2a6bb.web.app/) · [Flutter App](https://github.com/MrLouisEmmanuel/App-BananaLeaf-Diseases-Detection) · [Case Study](https://YOUR-PORTFOLIO-DOMAIN.com/projects/unetseg-segmentasi-daun-pisang) |
-| **Glaucoma Detection in Thermal Eye Images** | `Computer Vision` · RT-DETR-L, PyTorch, Ultralytics | **92.6% mAP50** · **95.0% Glaucoma AP50** · **41.7 ms/img** (Tesla T4) | [Case Study](https://YOUR-PORTFOLIO-DOMAIN.com/projects/deteksi-glaukoma-rt-detr) |
-| **Swin Transformer vs EfficientNetV2B0** | `Computer Vision` · PyTorch, timm, scikit-learn | **99.90% (991/992)** vs **99.60% (988/992)** on 9,912 banana leaf images | [Case Study](https://YOUR-PORTFOLIO-DOMAIN.com/projects/klasifikasi-penyakit-daun-pisang) |
-| **DepthLearn.iD — AI Learning Platform** | `Full-Stack & GenAI` · Next.js, TypeScript, Prisma, Pyodide | Structured AI Engineer roadmap with **in-browser Python runner** &amp; Gemini AI | [Case Study](https://YOUR-PORTFOLIO-DOMAIN.com/projects/depthlearn) |
-| **E-Arsip SAMSAT Banda Aceh** | `Full-Stack` · PHP, MySQL, PDO, JavaScript | Led **4-intern team** · 3-role vehicle tax e-archiving portal &amp; audit logs | [Repository](https://github.com/MrLouisEmmanuel/E-Arsip-Samsat-Banda-Aceh) · [Case Study](https://YOUR-PORTFOLIO-DOMAIN.com/projects/e-arsip-samsat-banda-aceh) |
-| **LaNinas Coffee &amp; Kitchen** | `Full-Stack` · PHP, MySQL, Tailwind CSS | End-to-end café ordering, cashier POS workflow &amp; revenue reporting | [Live Site](https://laninas.site.je/) · [Case Study](https://YOUR-PORTFOLIO-DOMAIN.com/projects/laninas-coffee-kitchen) |
+| **UNetSeg — Banana Leaf Disease Segmentation** | `Computer Vision` · U-Net, TensorFlow, React, Vite | **0.9405 Dice** · **0.8782 mIoU** · **98.25% pixel acc** (473 Aceh Besar field photos) | [Live Demo](https://unet-segmentation-2a6bb.web.app/) · [Flutter App](https://github.com/MrLouisEmmanuel/App-BananaLeaf-Diseases-Detection) · [Case Study](https://louis-hutapea-portfolio.netlify.app/projects/unetseg-segmentasi-daun-pisang) |
+| **Glaucoma Detection in Thermal Eye Images** | `Computer Vision` · RT-DETR-L, PyTorch, Ultralytics | **92.6% mAP50** · **95.0% Glaucoma AP50** · **41.7 ms/img** (Tesla T4) | [Case Study](https://louis-hutapea-portfolio.netlify.app/projects/deteksi-glaukoma-rt-detr) |
+| **Swin Transformer vs EfficientNetV2B0** | `Computer Vision` · PyTorch, timm, scikit-learn | **99.90% (991/992)** vs **99.60% (988/992)** on 9,912 banana leaf images | [Case Study](https://louis-hutapea-portfolio.netlify.app/projects/klasifikasi-penyakit-daun-pisang) |
+| **DepthLearn.iD — AI Learning Platform** | `Full-Stack & GenAI` · Next.js, TypeScript, Prisma, Pyodide | Structured AI Engineer roadmap with **in-browser Python runner** &amp; Gemini AI | [Case Study](https://louis-hutapea-portfolio.netlify.app/projects/depthlearn) |
+| **E-Arsip SAMSAT Banda Aceh** | `Full-Stack` · PHP, MySQL, PDO, JavaScript | Led **4-intern team** · 3-role vehicle tax e-archiving portal &amp; audit logs | [Repository](https://github.com/MrLouisEmmanuel/E-Arsip-Samsat-Banda-Aceh) · [Case Study](https://louis-hutapea-portfolio.netlify.app/projects/e-arsip-samsat-banda-aceh) |
+| **LaNinas Coffee &amp; Kitchen** | `Full-Stack` · PHP, MySQL, Tailwind CSS | End-to-end café ordering, cashier POS workflow &amp; revenue reporting | [Live Site](https://laninas.site.je/) · [Case Study](https://louis-hutapea-portfolio.netlify.app/projects/laninas-coffee-kitchen) |
 | **MLflow &amp; CI/CD Model Pipeline** | `MLOps` · Python, MLflow, GitHub Actions | Automated experiment tracking, model versioning &amp; reproducible CI runs | [Experiments](https://github.com/MrLouisEmmanuel/Eksperimen_SML_Louis-Hutapea) · [Workflow CI](https://github.com/MrLouisEmmanuel/Workflow-CI) |
 
 ### Experience &amp; Verified Credentials
